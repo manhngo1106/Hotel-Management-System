@@ -1,0 +1,42 @@
+﻿<Window x:Class="HotelManagementPRN212.Statistic"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Statistic" Height="450" Width="800" Background="#FFFFFF">
+    <Grid>
+        <StackPanel Margin="20">
+            <!-- Navigation Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                <Button Content="Booking Management" Click="btnBookingManage_Click" Margin="5"/>
+                <Button Content="Customer Management" Click="btnCustomerManage_Click" Margin="5"/>
+                <Button Content="Room Management" Click="btnRoomManage_Click" Margin="5"/>
+            </StackPanel>
+
+            <!-- Title -->
+            <TextBlock FontSize="24" FontWeight="Bold" Text="Statistics" 
+                       Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+            <!-- Display Statistics -->
+            <StackPanel Orientation="Vertical" Margin="0,10,0,10" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Label Content="Total Customers:" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtTotalCustomers" Width="100" IsReadOnly="True" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Label Content="Total Bookings:" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtTotalBookings" Width="100" IsReadOnly="True" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Label Content="Total Rooms:" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtTotalRooms" Width="100" IsReadOnly="True" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Label Content="Total Price:" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtTotalPriceAll" Width="100" IsReadOnly="True" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

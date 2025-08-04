@@ -1,0 +1,66 @@
+﻿<Window x:Class="HotelManagement.CustomerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Customer Profile &amp; Room Booking" Height="700" Width="1000" Background="#F0F0F0">
+    <Grid>
+        <StackPanel Margin="20">
+            <!-- Title -->
+            <TextBlock FontSize="28" FontWeight="Bold" Text="Customer Profile &amp; Room Booking"
+                       HorizontalAlignment="Center" Margin="0,0,0,30" Foreground="#2E4A7B"/>
+
+            <!-- Profile Section -->
+            <GroupBox Header="Customer Information" FontWeight="Bold" Margin="0,0,0,20">
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <UniformGrid Columns="2" Margin="0,0,0,10">
+                        <Label Content="Name:" VerticalAlignment="Center" Foreground="#3CB371"/>
+                        <TextBox x:Name="txtName" Background="White" BorderBrush="#A9A9A9"/>
+
+                        <Label Content="Phone:" VerticalAlignment="Center" Foreground="#3CB371"/>
+                        <TextBox x:Name="txtPhone" Background="White" BorderBrush="#A9A9A9"/>
+
+                        <Label Content="Email:" VerticalAlignment="Center" Foreground="#3CB371"/>
+                        <TextBox x:Name="txtEmail" Background="White" BorderBrush="#A9A9A9" IsEnabled="False"/>
+
+                        <Label Content="Address:" VerticalAlignment="Center" Foreground="#3CB371"/>
+                        <TextBox x:Name="txtAddress" Background="White" BorderBrush="#A9A9A9"/>
+
+                        <Label Content="Password:" VerticalAlignment="Center" Foreground="#3CB371"/>
+                        <PasswordBox x:Name="txtPassword" Background="White" BorderBrush="#A9A9A9"/>
+                    </UniformGrid>
+
+                    <Button Content="Update Profile" Width="200" HorizontalAlignment="Left" Click="BtnUpdateProfile_Click"
+                            Background="#FFD700" Foreground="Black" BorderBrush="#B8860B" BorderThickness="2" FontSize="14"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Booking Section -->
+            <GroupBox Header="Room Booking" FontWeight="Bold">
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <Label Content="Select available room:" Foreground="#3CB371"/>
+                    <ComboBox x:Name="cbRooms" SelectedValuePath="RoomId" Width="300"
+          Background="White" BorderBrush="#A9A9A9">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding RoomType}" />
+                                    <TextBlock Text=" - $" Margin="5,0,0,0"/>
+                                    <TextBlock Text="{Binding Price}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+
+                    <Label Content="Check-in date:" Foreground="#3CB371" Margin="0,10,0,0"/>
+                    <DatePicker x:Name="dpCheckIn" Width="300" Background="White" BorderBrush="#A9A9A9"/>
+
+                    <Label Content="Check-out date:" Foreground="#3CB371" Margin="0,10,0,0"/>
+                    <DatePicker x:Name="dpCheckOut" Width="300" Background="White" BorderBrush="#A9A9A9"/>
+
+                    <Button Content="Book Room" Width="200" Margin="0,10,0,0" HorizontalAlignment="Left" Click="BtnBookRoom_Click"
+                            Background="#87CEFA" Foreground="Black" BorderBrush="#4682B4" BorderThickness="2" FontSize="14"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>
